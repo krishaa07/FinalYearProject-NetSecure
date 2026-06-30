@@ -1,0 +1,244 @@
+/* ===============================================================
+   NetworkBuilder.css
+   Styles for the template picker page only.
+   The live canvas uses Dashboard.css / NetworkPage.
+   =============================================================== */
+
+/* ── Page wrapper ──────────────────────────────────────────────── */
+.nb-pick-page {
+  min-height: 100%;
+  padding: 24px 32px 48px;
+  background: transparent;
+  overflow-y: auto;
+}
+
+/* ── Page header ───────────────────────────────────────────────── */
+.nb-pick-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 32px;
+  text-align: center;
+  width: 100%;
+}
+
+.nb-pick-header-text {
+  max-width: 800px;
+  text-align: center;
+}
+
+.nb-pick-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: #4d8cff;
+  margin-bottom: 10px;
+}
+
+.nb-pick-title {
+  font-size: 34px;
+  font-weight: 800;
+  /* Readable on the dark navy background */
+  color: black;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.nb-pick-sub {
+  font-size: 15px;
+  color: black;
+  line-height: 1.65;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ── Cards grid ────────────────────────────────────────────────── */
+.nb-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+/* ── Template card ─────────────────────────────────────────────── */
+.nb-tpl-card {
+  background: rgba(10, 25, 45, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: 22px;
+  border: 1px solid #1e3a5f;
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.nb-tpl-card:hover,
+.nb-tpl-card-hovered {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 36px -10px rgba(0, 0, 0, 0.55);
+  border-color: #4d8cff;
+}
+
+/* Card top row: big icon + name + badge */
+.nb-tpl-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.nb-tpl-icon {
+  font-size: 36px;
+  background: rgba(14, 32, 58, 0.9);
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #1e3a5f;
+  flex-shrink: 0;
+}
+
+.nb-tpl-meta { flex: 1; }
+
+.nb-tpl-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #e6f0ff;
+  margin-bottom: 6px;
+}
+
+.nb-tpl-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ── Mini SVG preview ──────────────────────────────────────────── */
+.nb-mini-preview {
+  width: 100%;
+  height: 136px;
+  background: #051220;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #1e3a5f;
+  overflow: hidden;
+}
+
+/* ── Description ───────────────────────────────────────────────── */
+.nb-tpl-desc {
+  font-size: 13.5px;
+  color: #99bcff;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+/* ── Concept pills ─────────────────────────────────────────────── */
+.nb-tpl-concepts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.nb-concept-pill {
+  padding: 5px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+.nb-concept-pill:hover {
+  transform: translateY(-1px);
+}
+
+.nb-concept-pill-active {
+  /* extra highlight handled inline via background */
+  font-weight: 700;
+}
+
+/* ── Concept detail box (shown on hover after pill click) ───────── */
+.nb-concept-detail {
+  display: flex;
+  gap: 14px;
+  padding: 14px 16px;
+  border-left: 4px solid;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  animation: nb-detail-in 0.18s ease;
+}
+
+@keyframes nb-detail-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.nb-concept-detail-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.nb-concept-detail-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.nb-concept-detail-body {
+  font-size: 13px;
+  color: #99bcff;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── "Open Template" button ────────────────────────────────────── */
+.nb-tpl-select-btn {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 13px;
+  border: 1px solid #2b4b77;
+  background: linear-gradient(135deg, #0e2240, #1e3a5f);
+  color: #b8d4ff;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+
+.nb-tpl-select-btn:hover {
+  background: linear-gradient(135deg, #1e3a5f, #2b4b77);
+  border-color: #4d8cff;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* ── Scrollbar (inside pick page) ──────────────────────────────── */
+.nb-pick-page::-webkit-scrollbar        { width: 6px; }
+.nb-pick-page::-webkit-scrollbar-track  { background: #0a1f38; border-radius: 10px; }
+.nb-pick-page::-webkit-scrollbar-thumb  { background: #1e3a5f; border-radius: 10px; }
+.nb-pick-page::-webkit-scrollbar-thumb:hover { background: #2b4b77; }
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .nb-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .nb-pick-page {
+    padding: 16px;
+  }
+  .nb-pick-title {
+    font-size: 26px;
+  }
+}

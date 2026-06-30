@@ -1,0 +1,333 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ========== BACKGROUND ========== */
+.registration-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+
+  /* Use your blue-green patterned background with overlay for better contrast */
+  background: 
+    linear-gradient(rgba(0, 10, 20, 0.65), rgba(5, 25, 40, 0.75)),
+    url('../../public/Background.png'); 
+  
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ========== CENTER BOX ========== */
+.transparent-box {
+  display: flex;
+  width: 1100px;
+  max-width: 92vw;
+  min-height: 620px;
+  height: auto;
+  border-radius: 28px;
+  overflow: hidden;
+
+  /* Glass effect with blue-green accent to match background */
+  background: rgba(10, 25, 40, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  box-shadow: 
+    0 40px 80px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(0, 180, 200, 0.2),
+    inset 0 0 40px rgba(0, 180, 200, 0.1);
+  border: 1px solid rgba(0, 180, 200, 0.3);
+}
+
+/* ========== LEFT SIDE ========== */
+.left-side {
+  flex: 1;
+  background: linear-gradient(135deg, #0a1e30 0%, #1a3a55 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(0, 180, 200, 0.15) 100%);
+  z-index: 1;
+}
+
+.left-content {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+}
+
+/* Logo container */
+.image-container {
+  width: 280px;
+  height: 280px;
+  margin: 0 auto 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(0, 180, 200, 0.35);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo-image {
+  width: 110%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Left text */
+.left-text-content h1 {
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 12px;
+  color: #f0f0f0;
+}
+
+.left-text-content h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 180, 200, 0.4);
+}
+
+.left-text-content h3 {
+  font-size: 16px;
+  margin-bottom: 22px;
+  color: rgba(0, 210, 230, 0.95);
+  font-weight: 500;
+}
+
+.left-text-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 320px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ========== RIGHT SIDE ========== */
+.right-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.right-content {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Toggle */
+.mode-toggle-container {
+  display: flex;
+  background: rgba(235, 245, 250, 0.95);
+  border-radius: 10px;
+  padding: 6px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(0, 150, 180, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.toggle-option {
+  flex: 1;
+  padding: 14px;
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-option.active {
+  background: linear-gradient(135deg, #0a5c8a 0%, #0d9b8a 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(10, 92, 138, 0.35);
+}
+
+.toggle-option:hover:not(.active) {
+  background: rgba(0, 180, 200, 0.12);
+}
+
+/* Form */
+.form-title {
+  font-size: 22px;
+  color: #0a5c8a;
+  margin-bottom: 18px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+  display: block;
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  border: 2px solid #d1e0e5;
+  transition: all 0.3s ease;
+  color: #333;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0a5c8a;
+  box-shadow: 0 0 0 3px rgba(10, 92, 138, 0.15);
+  background: #fff;
+}
+
+.form-group input::placeholder {
+  color: #888;
+}
+
+/* Button */
+.submit-button {
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(135deg, #0a5c8a 0%, #0d9b8a 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  box-shadow: 0 6px 20px rgba(10, 92, 138, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.submit-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(10, 92, 138, 0.45);
+}
+
+.submit-button:active {
+  transform: translateY(0);
+}
+
+/* Switch link */
+.switch-mode-link {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 14px;
+  color: #666;
+}
+
+.mode-switch-button {
+  background: none;
+  border: none;
+  color: #0a5c8a;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.mode-switch-button:hover {
+  color: #0d9b8a;
+  text-decoration: underline;
+}
+
+/* ========== FOR MAKING IT RESPONSIVE USING MEDIA QUEEERYYY ========== */
+@media (max-width: 992px) {
+  .transparent-box {
+    flex-direction: column;
+    max-width: 520px;
+    min-height: auto;
+  }
+  
+  .left-side {
+    padding: 40px 30px;
+  }
+  
+  .image-container {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 25px;
+  }
+  
+  .logo-image {
+    width: 70%;
+    height: 70%;
+  }
+}
+
+@media (max-width: 480px) {
+  .registration-container {
+    padding: 15px;
+  }
+  
+  .transparent-box {
+    border-radius: 20px;
+  }
+  
+  .left-side, .right-side {
+    padding: 25px 20px;
+  }
+  
+  .left-text-content h1 {
+    font-size: 24px;
+  }
+  
+  .left-text-content h2 {
+    font-size: 28px;
+  }
+  
+  .form-group input {
+    padding: 14px 16px;
+  }
+  
+  .submit-button {
+    padding: 16px;
+  }
+}
+
+/* ========== SMOOTH TRANSITIONS BETWEEN THE BUTTONS ON THE REGISTRATION AND LOGIN  ========== */
+.form-group input,
+.toggle-option,
+.submit-button,
+.mode-switch-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
